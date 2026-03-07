@@ -54,7 +54,7 @@ def extract_zip(tar_gz_path):
             os.link(get_sbt_launcher_name(ex_dir), f'{ex_dir}/extension/language-server/spring-boot-language-server.jar')
             # move(f'{ex_dir}/plugins/{equinox_plugin_path}', f'{ex_dir}/plugins/org.eclipse.equinox.launcher.jar')
             with tempfile.TemporaryDirectory() as tmpout:
-                out_path = f'{tmpout}/sbt.zip'
+                out_path = f'{tmpout}/sbt'
                 shutil.make_archive(out_path, 'zip', ex_dir)
                 copyfile(f'{tmpout}/sbt.zip', './VMware.vscode-spring-boot.vsix')
 
