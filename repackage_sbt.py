@@ -54,7 +54,7 @@ def extract_zip(tar_gz_path):
             # move(f'{ex_dir}/plugins/{equinox_plugin_path}', f'{ex_dir}/plugins/org.eclipse.equinox.launcher.jar')
             with tempfile.TemporaryDirectory() as tmpout:
                 out_path = f'{tmpout}/sbt.zip'
-                with zipfile.open(out_path, "w:zip") as zipout:
+                with zipfile.ZipFile(out_path, "w") as zipout:
                     for file in os.listdir(ex_dir):
                         zipout.add(f'{ex_dir}/{file}',arcname=file, recursive=True)
                 copyfile(f'{tmpout}/sbt.zip', './VMware.vscode-spring-boot.vsix')
