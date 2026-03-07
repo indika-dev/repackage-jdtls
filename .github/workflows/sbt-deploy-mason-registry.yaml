@@ -4,7 +4,7 @@ name: SBT Deploy in Personal Mason Registry
 on:
   workflow_run:
     workflows:
-      - JDTLS Milestone Release Checker
+      - SBT Milestone Release Checker
     types:
       - completed
   workflow_dispatch:
@@ -64,14 +64,14 @@ jobs:
           source:
             id: pkg:openvsx/VMware/vscode-spring-boot@${{env.SBT_VERSION}}
             download:
-              file: VMware.vscode-spring-boot-{{version}}.vsix
+              file: VMware.vscode-spring-boot.vsix
 
           schemas:
             lsp: vscode:https://raw.githubusercontent.com/spring-projects/sts4/master/vscode-extensions/vscode-spring-boot/package.json
 
           share:
             vscode-spring-boot-tools/jdtls/: extension/jars/
-            vscode-spring-boot-tools/language-server.jar: extension/language-server/spring-boot-language-server-{{version}}-SNAPSHOT-exec.jar
+            vscode-spring-boot-tools/language-server.jar: extension/language-server/spring-boot-language-server.jar
           EOF
 
           git add -A
