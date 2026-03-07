@@ -36,7 +36,7 @@ jobs:
       - name: Set the latest sbt version
         if: env.SBT_VERSION == ''
         run: |
-          pip install requests json
+          pip install requests
           echo "SBT_VERSION=$(python ./get_latest_sbt.py)" >> $GITHUB_ENV
 
       - name: Check if latest version has been released
