@@ -44,7 +44,7 @@ def download_file(url):
         return file_path
 
 def extract_zip(tar_gz_path):
-    with zipfile.ZipFile(tar_gz_path, "r:zip") as unzip:
+    with zipfile.ZipFile(tar_gz_path, "r") as unzip:
         with tempfile.TemporaryDirectory() as tmp:
             ex_dir = f'{tmp}/sbt'
             unzip.extractall(path=ex_dir)
