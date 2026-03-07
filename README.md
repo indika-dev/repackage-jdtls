@@ -10,9 +10,9 @@ This project daily checks new JDTLS versions and re-package new versions without
 
 Related issues:
 
-- https://github.com/mason-org/mason-registry/issues/8073
-- https://github.com/mason-org/mason-registry/issues/5788
-- https://github.com/mason-org/mason-registry/issues/3017
+- <https://github.com/mason-org/mason-registry/issues/8073>
+- <https://github.com/mason-org/mason-registry/issues/5788>
+- <https://github.com/mason-org/mason-registry/issues/3017>
 
 ## How to Install
 
@@ -24,7 +24,7 @@ Related issues:
   'williamboman/mason.nvim',
   opts = {
     registries = {
-      'github:nvim-java/mason-registry',
+      'github:indika-dev/personal-mason-registry',
       'github:mason-org/mason-registry',
     },
   },
