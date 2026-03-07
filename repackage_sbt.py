@@ -8,6 +8,7 @@ from os.path import isfile, join
 import tempfile
 import json
 from shutil import copyfile 
+import shutil
 
 base_url = 'https://open-vsx.org/api/VMware/vscode-spring-boot'
 
@@ -54,9 +55,7 @@ def extract_zip(tar_gz_path):
             # move(f'{ex_dir}/plugins/{equinox_plugin_path}', f'{ex_dir}/plugins/org.eclipse.equinox.launcher.jar')
             with tempfile.TemporaryDirectory() as tmpout:
                 out_path = f'{tmpout}/sbt.zip'
-                with zipfile.ZipFile(out_path, "w") as zipout:
-                    for file in os.listdir(ex_dir):
-                        zipout.add(f'{ex_dir}/{file}',arcname=file, recursive=True)
+                shutil.make_archive(out_path, 'zip', ex_dir)
                 copyfile(f'{tmpout}/sbt.zip', './VMware.vscode-spring-boot.vsix')
 
 if os.environ.get('SBT_VERSION'):
